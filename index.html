@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>DEATH METAL QUIZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="scene" aria-hidden="true"></div>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Death Metal Quiz início"><span class="brand-mark">✠</span> DEATH METAL <b>QUIZ</b></a>
+    <div class="top-actions">
+      <span class="system-status"><i></i> SISTEMA ONLINE</span>
+      <button class="icon-button" id="soundToggle" aria-label="Alternar efeitos sonoros" title="Som ligado/desligado">♫</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="homeScreen" class="screen home-screen active">
+      <div class="hero-copy">
+        <p class="eyebrow">EXTREME METAL KNOWLEDGE // 001</p>
+        <h1>DEATH METAL<br><span>QUIZ</span></h1>
+        <p class="hero-sub">15 perguntas. 3 vidas. Nenhuma misericórdia.</p>
+        <p class="intro">Teste seu conhecimento sobre bandas, álbuns, cenas, músicos e a história do Death Metal. Cada resposta revela um fragmento da história extrema.</p>
+        <div class="hero-buttons">
+          <button class="primary-button" id="startButton">INICIAR PARTIDA <span>▶</span></button>
+          <button class="secondary-button" id="rankingButton">RANKING <span>↗</span></button>
+        </div>
+        <div class="feature-strip">
+          <div><strong>15</strong><small>PERGUNTAS</small></div>
+          <div><strong>03</strong><small>VIDAS</small></div>
+          <div><strong>04</strong><small>DIFICULDADES</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="skull-wrap">
+          <div class="skull-symbol">☠</div>
+          <div class="skull-caption">KNOW YOUR<br>EXTREME METAL</div>
+        </div>
+        <div class="floating-tag tag-a">BRUTALITY</div>
+        <div class="floating-tag tag-b">EST. 1985</div>
+        <div class="red-line"></div>
+      </div>
+      <div class="home-footer"><span>OLD SCHOOL SPIRIT</span><span>NO GENRE LIMITS // ONLY KNOWLEDGE</span><span>V. 1.0</span></div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <div class="game-head">
+        <div><p class="eyebrow">DESAFIO EM ANDAMENTO</p><h2 id="levelName">ROUND 01 // OLD SCHOOL</h2></div>
+        <div class="game-stats">
+          <div class="stat"><small>PONTOS</small><strong id="scoreValue">0000</strong></div>
+          <div class="stat"><small>VIDAS</small><strong id="livesValue" class="lives">♥ ♥ ♥</strong></div>
+          <div class="stat"><small>TEMPO</small><strong id="timerValue">20</strong></div>
+        </div>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div class="question-meta"><span id="questionCounter">PERGUNTA 01 / 15</span><span id="categoryLabel">BANDAS</span><span id="difficultyLabel">FÁCIL</span></div>
+      <article class="question-panel">
+        <div class="question-art"><div class="art-rune">✠</div><div class="art-lines"></div><span>DEATH METAL ARCHIVE</span></div>
+        <div class="question-content">
+          <p class="eyebrow">IDENTIFIQUE O FATO</p>
+          <h3 id="questionText">Carregando pergunta...</h3>
+          <div id="answerGrid" class="answer-grid"></div>
+          <div id="feedbackBox" class="feedback-box" aria-live="polite"></div>
+          <div class="question-bottom">
+            <button id="hintButton" class="text-button">▸ DICA</button>
+            <button id="nextButton" class="primary-button compact" disabled>PRÓXIMA <span>▶</span></button>
+          </div>
+        </div>
+      </article>
+      <div class="game-foot"><span>ERROS ENCERRAM A PARTIDA APÓS 3 VIDAS</span><span>RESPONDA ANTES DO FIM DO TEMPO</span></div>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen">
+      <p class="eyebrow">SESSÃO FINALIZADA</p>
+      <h2 id="resultTitle">SUA MARCA NO UNDERGROUND</h2>
+      <div class="result-score"><span id="finalScore">0000</span><small>PONTOS</small></div>
+      <p id="resultMessage" class="result-message"></p>
+      <div class="result-stats">
+        <div><strong id="correctCount">0</strong><small>ACERTOS</small></div>
+        <div><strong id="wrongCount">0</strong><small>ERROS</small></div>
+        <div><strong id="accuracyValue">0%</strong><small>PRECISÃO</small></div>
+      </div>
+      <div class="result-actions">
+        <button id="reviewButton" class="secondary-button">REVISAR ERROS</button>
+        <button id="playAgainButton" class="primary-button">JOGAR NOVAMENTE ▶</button>
+        <button id="homeButton" class="text-button">VOLTAR AO INÍCIO</button>
+      </div>
+    </section>
+
+    <section id="rankingScreen" class="screen ranking-screen">
+      <p class="eyebrow">HALL OF FAME</p><h2>RANKING LOCAL</h2>
+      <p class="intro">Seus melhores resultados ficam salvos neste navegador.</p>
+      <div id="rankingList" class="ranking-list"></div>
+      <button id="rankingBackButton" class="secondary-button">← VOLTAR</button>
+    </section>
+
+    <section id="reviewScreen" class="screen review-screen">
+      <p class="eyebrow">ARQUIVO DE APRENDIZADO</p><h2>REVISÃO DE RESPOSTAS</h2>
+      <div id="reviewList" class="review-list"></div>
+      <button id="reviewBackButton" class="secondary-button">← RESULTADO</button>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
